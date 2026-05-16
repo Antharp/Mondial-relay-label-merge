@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Impression Mondial Relay A4</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #f5f6fa;
+      font-family: system-ui, sans-serif;
+      box-sizing: border-box;
+    }
+    #toolbar {
+      padding: 10px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      background: white;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      margin: 0 auto 16px auto;
+      max-width: 1030px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #toolbar button {
+      font-size: 13px;
+      padding: 10px 14px;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8);
+      color: white;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.35);
+      transition: transform 120ms ease, box-shadow 120ms ease;
+    }
+    #toolbar button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
+    }
+    #toolbar button:active {
+      transform: translateY(0);
+    }
+    #info {
+      font-size: 11px;
+      color: #666;
+      margin: 0;
+    }
+    #pages {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      max-width: 210mm;
+      margin: 0 auto 24px auto;
+    }
+    .page {
+      width: min(100%, 210mm);
+      aspect-ratio: 210 / 297;
+      page-break-after: always;
+      box-sizing: border-box;
+      padding: 6px;
+      background: white;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+    }
+    .grid {
+      display: grid;
+      width: 100%;
+      height: 100%;
+      box-sizing: border-box;
+      gap: 0;
+      padding: 0;
+    }
+    .cell {
+      border: 1px dashed #ccc;
+      padding: 1mm;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+    }
+    .cell img {
+      max-width: 100%;
+      max-height: 100%;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+    .page.colissimo-mixed .cell img {
+      width: 100%;
+    }
+    .pdf-frame {
+      flex: 1;
+      border: none;
+      width: 100%;
+      /* On laisse le viewer PDF gérer la mise à l'échelle.
+         Selon les navigateurs, tu ajusteras peut-être la hauteur. */
+    }
+    .note {
+      font-size: 8px;
+      text-align: center;
+      border-top: 1px solid #ddd;
+      padding-top: 1px;
+      margin-top: 2px;
+    }
+
+    @media print {
+      body {
+        padding: 0;
+        background: white;
+      }
+      #toolbar {
+        display: none;
+      }
+      #pages {
+        max-width: unset;
+        margin: 0;
+      }
+      .page {
+        padding: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+        aspect-ratio: auto;
+      }
+      .cell {
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="toolbar">
+    <button id="printButton">Imprimer</button>
+    <div id="info">
+      Astuce : vérifie la prévisualisation A4 et les marges avant de lancer l'impression.
+    </div>
+  </div>
+
+  <div id="pages"></div>
+
+  <!-- script compilé depuis print.ts -->
+  <script type="module" src="dist/print.js"></script>
+</body>
+</html>

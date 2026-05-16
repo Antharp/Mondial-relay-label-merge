@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="A4 shipping label merger">
+  <defs>
+    <linearGradient id="bg" x1="18" y1="8" x2="112" y2="124" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0f766e"/>
+      <stop offset="0.55" stop-color="#2563eb"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0f172a" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <path d="M32 16h47l21 21v75H32z" fill="#f8fafc" filter="url(#shadow)"/>
+  <path d="M79 16v22h21z" fill="#dbeafe"/>
+  <path d="M79 16v22h21" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linejoin="round"/>
+  <rect x="43" y="48" width="18" height="22" rx="3" fill="#e0f2fe" stroke="#0f766e" stroke-width="3"/>
+  <rect x="70" y="48" width="18" height="22" rx="3" fill="#e0f2fe" stroke="#2563eb" stroke-width="3"/>
+  <rect x="43" y="78" width="18" height="22" rx="3" fill="#e0f2fe" stroke="#2563eb" stroke-width="3"/>
+  <rect x="70" y="78" width="18" height="22" rx="3" fill="#e0f2fe" stroke="#0f766e" stroke-width="3"/>
+  <path d="M50 54v10M55 54v10M76 54v10M82 54v10M49 84v10M55 84v10M76 84v10M82 84v10" stroke="#0f172a" stroke-width="2"/>
+  <path d="M51 38h25" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M43 38h2M82 38h2" stroke="#0f172a" stroke-width="5" stroke-linecap="round"/>
+  <path d="M30 96c-8-2-14-9-14-18 0-10 8-18 18-18" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+  <path d="M28 52l8 8-8 8" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mondial Relay A4 Merger</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --border: #1f2937;
+      --accent: #3b82f6;
+      --accent-strong: #2563eb;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --radius: 10px;
+    }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      margin: 0;
+      padding: 16px;
+      width: 520px;
+      box-sizing: border-box;
+      background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08), transparent 35%), linear-gradient(135deg, #0b1220, #0f172a);
+      color: var(--text);
+    }
+    body.standalone {
+      width: min(760px, 100%);
+      min-height: 100vh;
+      margin: 0 auto;
+    }
+    .titlebar {
+      display: flex;
+      align-items: start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    h1 {
+      font-size: 18px;
+      margin: 0 0 6px;
+      letter-spacing: 0.2px;
+    }
+    #languageToggle {
+      width: 34px;
+      height: 30px;
+      flex: 0 0 auto;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #111827;
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1;
+      transition: border-color 120ms ease, transform 120ms ease;
+    }
+    #languageToggle:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .flag-icon {
+      display: inline-block;
+      width: 24px;
+      height: 16px;
+      border-radius: 3px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.3);
+      vertical-align: middle;
+    }
+    .flag-icon svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .lead {
+      font-size: 12px;
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+    .rows {
+      display: grid;
+      gap: 10px;
+    }
+    .row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      background: var(--card);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+    .row-title {
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+      letter-spacing: 0.2px;
+    }
+    label {
+      display: block;
+      font-size: 11px;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    input[type="text"],
+    input[type="url"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 7px 9px;
+      margin-bottom: 8px;
+      font-size: 13px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #0b1220;
+      color: var(--text);
+    }
+    input[type="text"]:focus,
+    input[type="url"]:focus,
+    input[type="file"]:focus {
+      outline: 2px solid var(--accent);
+      border-color: var(--accent);
+    }
+    input[type="file"] {
+      width: 100%;
+      font-size: 12px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .file-draft {
+      min-height: 14px;
+      margin: -4px 0 8px;
+      font-size: 11px;
+      color: #93c5fd;
+    }
+    #generate {
+      width: 100%;
+      padding: 10px;
+      margin-top: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: white;
+      transition: transform 120ms ease, box-shadow 120ms ease;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+    }
+    #add {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      background: #0b1220;
+      color: var(--text);
+      transition: border-color 120ms ease, color 120ms ease;
+    }
+    #add:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    #openPage {
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0 0 0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #111827;
+      color: var(--text);
+      transition: border-color 120ms ease, color 120ms ease;
+    }
+    #openPage:hover {
+      border-color: var(--accent);
+      color: #93c5fd;
+    }
+    #clearAll {
+      width: 100%;
+      padding: 8px;
+      margin: 10px 0 0 0;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(248, 113, 113, 0.45);
+      border-radius: 10px;
+      background: rgba(127, 29, 29, 0.18);
+      color: #fecaca;
+      transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
+    }
+    #clearAll:hover {
+      border-color: #f87171;
+      background: rgba(127, 29, 29, 0.32);
+      color: #fee2e2;
+    }
+    body.standalone #openPage {
+      display: none;
+    }
+    .options {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-top: 10px;
+      background: rgba(17, 24, 39, 0.78);
+    }
+    .options-title {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .option-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text);
+    }
+    .option-line input {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--accent);
+    }
+    .option-help {
+      margin: 7px 0 0 23px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    #generate:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+    }
+    #generate:active {
+      transform: translateY(0);
+    }
+    #status {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="titlebar">
+    <h1 id="appTitle">Mondial Relay A4 Merge</h1>
+    <button id="languageToggle" type="button" title="Switch to English" aria-label="Switch to English"></button>
+  </div>
+  <p id="leadText" class="lead">
+    Ajoute jusqu'à 4 étiquettes (URL ou fichier) + un texte pour chaque colis.
+  </p>
+
+  <div id="rows" class="rows"></div>
+
+  <button id="add" type="button" title="Ajoute une ligne supplÃ©mentaire">Ajouter un bon</button>
+  <button id="generate">Générer la feuille A4</button>
+  <button id="openPage" type="button">Ouvrir en pleine page</button>
+
+  <section class="options" aria-label="Options">
+    <div id="optionsTitle" class="options-title">Options</div>
+    <label class="option-line">
+      <input id="openStandaloneDefault" type="checkbox" />
+      <span id="openStandaloneLabel">Ouvrir en pleine page quand je clique sur l'extension</span>
+    </label>
+    <p id="openStandaloneHelp" class="option-help">
+      Active cette option si tu veux eviter que le popup se ferme quand tu cliques ailleurs.
+    </p>
+  </section>
+  <button id="clearAll" type="button">Vider toutes les etiquettes</button>
+  <div id="status"></div>
+
+  <!-- script compilé depuis popup.ts -->
+  <script type="module" src="dist/popup.js"></script>
+</body>
+</html>
