@@ -3,15 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <title>Mondial Relay A4 Merger</title>
+  <link rel="icon" href="icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/favicon-192.png">
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #111827;
-      --border: #1f2937;
-      --accent: #3b82f6;
-      --accent-strong: #2563eb;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
+      --bg: #f8fbff;
+      --card: #ffffff;
+      --border: #d9e4f2;
+      --accent: #0657c9;
+      --accent-strong: #003c9f;
+      --orange: #ff6d00;
+      --green: #3dbb16;
+      --text: #06245c;
+      --muted: #5c6f8b;
       --radius: 10px;
     }
     body {
@@ -20,7 +25,10 @@
       padding: 16px;
       width: 520px;
       box-sizing: border-box;
-      background: radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.08), transparent 35%), linear-gradient(135deg, #0b1220, #0f172a);
+      background:
+        radial-gradient(circle at 18% 10%, rgba(0, 92, 210, 0.12), transparent 32%),
+        radial-gradient(circle at 88% 22%, rgba(255, 109, 0, 0.12), transparent 30%),
+        linear-gradient(180deg, #ffffff, var(--bg));
       color: var(--text);
     }
     body.standalone {
@@ -34,6 +42,17 @@
       justify-content: space-between;
       gap: 12px;
     }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(6, 36, 92, 0.14);
+    }
     h1 {
       font-size: 18px;
       margin: 0 0 6px;
@@ -46,11 +65,12 @@
       cursor: pointer;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #111827;
+      background: #ffffff;
       color: var(--text);
       font-size: 16px;
       line-height: 1;
       transition: border-color 120ms ease, transform 120ms ease;
+      box-shadow: 0 4px 10px rgba(6, 36, 92, 0.08);
     }
     #languageToggle:hover {
       border-color: var(--accent);
@@ -84,7 +104,7 @@
       border-radius: var(--radius);
       padding: 12px;
       background: var(--card);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 10px 28px rgba(6, 36, 92, 0.08);
     }
     .row-title {
       font-size: 13px;
@@ -108,7 +128,7 @@
       font-size: 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: #0b1220;
+      background: #f8fbff;
       color: var(--text);
     }
     input[type="text"]:focus,
@@ -141,7 +161,7 @@
       background: linear-gradient(135deg, var(--accent), var(--accent-strong));
       color: white;
       transition: transform 120ms ease, box-shadow 120ms ease;
-      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35);
+      box-shadow: 0 7px 18px rgba(0, 92, 210, 0.28);
     }
     #add {
       width: 100%;
@@ -152,7 +172,7 @@
       cursor: pointer;
       border: 1px dashed var(--border);
       border-radius: 10px;
-      background: #0b1220;
+      background: #ffffff;
       color: var(--text);
       transition: border-color 120ms ease, color 120ms ease;
     }
@@ -169,7 +189,7 @@
       cursor: pointer;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: #111827;
+      background: #ffffff;
       color: var(--text);
       transition: border-color 120ms ease, color 120ms ease;
     }
@@ -184,16 +204,16 @@
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      border: 1px solid rgba(248, 113, 113, 0.45);
+      border: 1px solid rgba(255, 109, 0, 0.35);
       border-radius: 10px;
-      background: rgba(127, 29, 29, 0.18);
-      color: #fecaca;
+      background: #fff7ed;
+      color: #c2410c;
       transition: border-color 120ms ease, background 120ms ease, color 120ms ease;
     }
     #clearAll:hover {
-      border-color: #f87171;
-      background: rgba(127, 29, 29, 0.32);
-      color: #fee2e2;
+      border-color: var(--orange);
+      background: #ffedd5;
+      color: #9a3412;
     }
     body.standalone #openPage {
       display: none;
@@ -203,7 +223,8 @@
       border-radius: var(--radius);
       padding: 12px;
       margin-top: 10px;
-      background: rgba(17, 24, 39, 0.78);
+      background: rgba(255, 255, 255, 0.82);
+      box-shadow: 0 10px 28px rgba(6, 36, 92, 0.06);
     }
     .options-title {
       margin: 0 0 8px;
@@ -231,7 +252,7 @@
     }
     #generate:hover {
       transform: translateY(-1px);
-      box-shadow: 0 8px 22px rgba(37, 99, 235, 0.45);
+      box-shadow: 0 9px 22px rgba(0, 92, 210, 0.34);
     }
     #generate:active {
       transform: translateY(0);
@@ -246,7 +267,10 @@
 </head>
 <body>
   <div class="titlebar">
-    <h1 id="appTitle">Mondial Relay A4 Merge</h1>
+    <div class="brand">
+      <img class="brand-mark" src="icons/icon128.png" alt="" />
+      <h1 id="appTitle">Mondial Relay A4 Merge</h1>
+    </div>
     <button id="languageToggle" type="button" title="Switch to English" aria-label="Switch to English"></button>
   </div>
   <p id="leadText" class="lead">
